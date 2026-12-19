@@ -15,6 +15,14 @@ inline auto show(kind /*type*/, const std::string& /*title*/, const std::string&
 {
 	return false;
 }
+
+inline auto ask(kind /*type*/,
+				const std::string& /*title*/,
+				const std::string& /*message*/,
+				const std::vector<button>& /*buttons*/) noexcept -> int
+{
+	return -1;
+}
 } // namespace mml
 } // namespace detail
 } // namespace message_box

@@ -23,5 +23,15 @@ auto show(kind type, const std::string& title, const std::string& message) noexc
 {
 	return impl::show(type, title, message);
 }
+
+auto ask(kind type, const std::string& title, const std::string& message, const std::vector<button>& buttons) noexcept
+	-> int
+{
+	if(buttons.empty())
+	{
+		return -1;
+	}
+	return impl::ask(type, title, message, buttons);
+}
 } // namespace message_box
 } // namespace os
