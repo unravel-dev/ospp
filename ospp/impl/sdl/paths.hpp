@@ -48,6 +48,12 @@ inline auto get_cache_path(const std::string& organization, const std::string& a
 	return result + preferences.back();
 #endif
 }
+
+inline auto get_documents_path() -> std::string
+{
+	const char* path = SDL_GetUserFolder(SDL_FOLDER_DOCUMENTS);
+	return path != nullptr ? std::string(path) : std::string();
+}
 } // namespace sdl
 } // namespace detail
 } // namespace paths

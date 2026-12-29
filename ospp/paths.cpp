@@ -28,5 +28,10 @@ auto get_cache_path(const std::string& organization, const std::string& applicat
 {
 	return impl::get_cache_path(organization, application);
 }
+
+auto get_documents_path() -> std::string
+{
+	return impl::get_documents_path();
+}
 } // namespace paths
 } // namespace os

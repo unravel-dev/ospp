@@ -21,6 +21,12 @@ inline auto get_cache_path(const std::string&, const std::string&) -> std::strin
 {
 	return {};
 }
+
+// Nor of a documents folder.
+inline auto get_documents_path() -> std::string
+{
+	return {};
+}
 } // namespace mml
 } // namespace detail
 } // namespace paths
