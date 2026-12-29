@@ -133,6 +133,25 @@ static os::image load_cursor_image(const char* image[])
 	return parse_image(data, mask, 32, 32);
 }
 
+static void print(const os::file_dialog::result& picked)
+{
+	switch(picked.type)
+	{
+		case os::file_dialog::outcome::picked:
+			for(const auto& path : picked.paths)
+			{
+				std::cout << "picked : " << path << std::endl;
+			}
+			break;
+		case os::file_dialog::outcome::cancelled:
+			std::cout << "nothing picked" << std::endl;
+			break;
+		case os::file_dialog::outcome::failed:
+			std::cout << "no file dialog : " << picked.error << std::endl;
+			break;
+	}
+}
+
 int main()
 {
 	os::init();
@@ -229,6 +248,19 @@ int main()
 					{
 						std::cout << "screen keyboard : " << std::boolalpha << os::has_screen_keyboard()
 								  << std::endl;
+					}
+					if(e.key.code == os::key::o)
+					{
+						print(os::file_dialog::open_file(
+							{"Open the user's images", {}, {{"Images", {"png", "jpg"}}, {"All files", {}}}, true}));
+					}
+					if(e.key.code == os::key::s)
+					{
+						print(os::file_dialog::save_file({"Save an image", "image.png", {{"Images", {"png"}}}, false}));
+					}
+					if(e.key.code == os::key::p)
+					{
+						print(os::file_dialog::pick_folder({"Pick a folder", os::paths::get_documents_path(), {}, false}));
 					}
 					if(e.key.code == os::key::g)
 					{

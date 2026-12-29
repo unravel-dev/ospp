@@ -64,7 +64,7 @@ inline void fill_finger_event(event& ev, const SDL_Event& e)
 	ev.finger.pressure = e.tfinger.pressure;
 }
 
-void fill_drop_event(event& ev, const SDL_Event& e)
+inline void fill_drop_event(event& ev, const SDL_Event& e)
 {
 	ev.drop.window_id = e.drop.windowID;
 	ev.drop.x = e.drop.x;
